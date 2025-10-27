@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# Gunakan file ini untuk eksekusi pembuatan database mitra.
+MYSQL_HOST="CHANGE THIS TO YOUR MYSQL SERVER" 
+MYSQL_PORT=3306
+MYSQL_USERNAME_ADMIN="CHANGE THIS TO YOUR MYSQL SERVER USERNAME"
+MYSQL_PASSWORD_ADMIN="CHANGE THIS TO YOUR MYSQL SERVER PASSWORD"
+
+read -p "Masukan merchant name : " MERCHANT_NAME
+read -p "Masukan merchan password : " MERCHANT_PASSWORD
+
+# login to database mysql
+/usr/bin/mysql \
+	-h $MYSQL_HOST \
+	-u $MYSQL_USERNAME_ADMIN \
+	--password=$MYSQL_PASSWORD_ADMIN \
+	-e "CREATE USER IF NOT EXISTS '${MERCHANT_NAME}'@'%' IDENTIFIED BY '${MERCHANT_NAME}';
+	FLUSH PRIVILEGES;"
+
+bash ~/create_db_mitra.sh $MERCHANT_NAME $MYSQL_HOST $MYSQL_USERNAME_ADMIN $MYSQL_PASSWORD_ADMIN
